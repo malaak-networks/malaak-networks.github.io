@@ -1,0 +1,1556 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Malaak — Networks & Data Security graduate, IT Support & Network Engineering, based in Al Suwaiq, Oman." />
+<link rel="icon" href="data:," />
+<title>Malaak — Networks &amp; Data Security</title>
+<style>
+  :root{
+    --bg:#fdf6f8;
+    --surface:#ffffff;
+    --ink:#3d2430;
+    --muted:#6b4e5a;
+    --faint:#86626f;
+    --accent:#9d2c52;
+    --accent-dark:#7e2141;
+    --accent-soft:#fbe7ee;
+    --pink:#f9dbe4;
+    --pink-mid:#f0aec3;
+    --pink-deep:#d96b8f;
+    --plum:#5c2e42;
+    --line:#f0d7de;
+    --line-dark:#dfb3c1;
+    --ok:#1e6b3a;
+    --warn:#9a6a00;
+    --bad:#a4261f;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
+    font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    overflow-x:hidden;
+  }
+  a{color:var(--accent)}
+  .wrap{width:min(1020px,100% - 48px);margin-inline:auto}
+  .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif;font-weight:600;color:var(--ink)}
+
+  /* ---------- header ---------- */
+  header.site{
+    background:#fffafb;border-bottom:1px solid var(--line);
+    position:sticky;top:0;z-index:20;
+  }
+  .brand-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--pink-deep);margin-right:9px;vertical-align:1px}
+  .site-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+  .brand{color:var(--ink);text-decoration:none;font-weight:700;font-size:16.5px;padding:8px 0;white-space:nowrap}
+  .brand span{font-weight:400;color:var(--faint)}
+  nav{display:flex;gap:2px;flex-wrap:wrap;justify-content:flex-end}
+  nav a{
+    color:var(--muted);text-decoration:none;font-size:15px;font-weight:600;
+    padding:9px 11px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  nav a{border-radius:999px}
+  nav a:hover{color:var(--accent);background:var(--accent-soft)}
+
+  /* ---------- intro ---------- */
+  .intro{padding:52px 0 8px;position:relative}
+  .intro-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:48px;align-items:center}
+  h1{font-size:clamp(44px,6vw,68px);line-height:1.05;margin:0;letter-spacing:-.01em}
+  h1 .wave{display:inline-block;width:.62em;height:.18em;margin-left:.08em;vertical-align:baseline}
+  .hero-art{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:18px 18px 10px;box-shadow:0 10px 30px rgba(92,46,66,.07)}
+  .hero-art svg{display:block;width:100%;height:auto}
+  .hero-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+  .hero-tags span{background:var(--surface);border:1px solid var(--line);color:var(--plum);border-radius:999px;padding:6px 13px;font-size:14px;font-weight:600}
+  .hero-tags span:first-child{background:var(--pink);border-color:var(--pink)}
+  .role{font-size:19px;color:var(--accent);font-weight:600;margin:14px 0 0}
+  .intro p.lede{color:var(--muted);font-size:17.5px;margin:16px 0 0;max-width:36em}
+  .intro p.lede strong{color:var(--ink);font-weight:600}
+  .contact-line{margin-top:24px;font-size:16px;color:var(--muted)}
+  .contact-line a{font-weight:600;text-underline-offset:3px}
+  .contact-line .sep{color:var(--line-dark);margin:0 8px}
+  .facts{margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:8px 26px;box-shadow:0 10px 30px rgba(92,46,66,.05)}
+  .facts dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:40px}
+  .facts .row{padding:14px 0;border-bottom:1px solid var(--line)}
+  .facts .row:nth-last-child(-n+3){border-bottom:none}
+  .facts dt{color:var(--accent);font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+  .facts dd{margin:3px 0 0;font-size:15.5px;font-weight:600}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0 0;scroll-margin-top:70px}
+  h2{font-size:29px;margin:0 0 6px;padding-bottom:12px;border-bottom:1px solid var(--line);position:relative}
+  h2::after{content:"";position:absolute;left:0;bottom:-2px;width:58px;height:4px;border-radius:99px;background:var(--pink-deep)}
+  .sec-sub{color:var(--muted);margin:14px 0 0;max-width:44em}
+  .prose p{color:var(--muted);margin:14px 0 0;max-width:46em}
+  .prose p strong{color:var(--ink);font-weight:600}
+
+  /* ---------- projects ---------- */
+  .project{padding:34px 0 6px;border-bottom:1px solid var(--line)}
+  .project:last-child{border-bottom:none}
+  .project-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .project-head .num{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;color:var(--faint)}
+  .proj-icon{flex:none;width:48px;height:48px;border-radius:15px;background:var(--accent-soft);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center}
+  .proj-icon svg{width:27px;height:27px}
+  .project h3{font-size:23px;margin:0}
+  .project .kind{color:var(--faint);font-size:14px;font-weight:600}
+  .project-grid{display:grid;grid-template-columns:.95fr 1.25fr;gap:40px;align-items:start;margin-top:12px}
+  .project-desc p{color:var(--muted);margin:0 0 12px;font-size:16px}
+  .project-desc ul{margin:0;padding-left:20px;color:var(--muted);font-size:15.5px}
+  .project-desc li{margin:4px 0}
+  .tech{margin-top:16px;font-size:14px;color:var(--faint)}
+  .tech b{color:var(--muted);font-weight:600}
+
+  .demo{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;
+    padding:22px 22px 20px;box-shadow:0 10px 30px rgba(92,46,66,.06);
+  }
+  .demo-title{
+    display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);
+    padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:16px;
+  }
+  .demo-title span:last-child{letter-spacing:0;text-transform:none;font-weight:400;color:var(--faint);font-size:13px;text-align:right}
+  label.field{display:block;font-size:14px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  .field-row{display:flex;gap:12px;flex-wrap:wrap}
+  .field-row .grow{flex:1 1 180px}
+  .field-row .narrow{flex:0 1 130px}
+  input[type="text"],input[type="password"],input[type="number"],select{
+    width:100%;min-height:46px;padding:10px 12px;font:inherit;font-size:16px;color:var(--ink);
+    background:#fffafb;border:1px solid var(--line-dark);border-radius:11px;
+  }
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .mono-input{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:15.5px}
+  button{
+    font:inherit;font-weight:600;font-size:15.5px;cursor:pointer;
+    min-height:46px;padding:10px 22px;border-radius:999px;
+    border:1px solid var(--accent);background:var(--accent);color:#fff;
+  }
+  button:hover{background:var(--accent-dark)}
+  button:disabled{background:#d9a7b8;border-color:#d9a7b8;cursor:wait}
+  button.secondary{background:var(--surface);color:var(--accent)}
+  button.secondary:hover{background:var(--accent-soft)}
+  .demo-note{color:var(--faint);font-size:13.5px;margin:14px 0 0}
+  .error{color:var(--bad);font-size:14.5px;font-weight:600;margin:12px 0 0;display:none}
+  .error.show{display:block}
+
+  /* speed test results */
+  .speed-results{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin-top:20px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .speed-cell{padding:16px 14px;text-align:center;background:#fdf2f5}
+  .speed-cell + .speed-cell{border-left:1px solid var(--line)}
+  .speed-cell .label{font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .speed-cell .value{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:27px;font-weight:500;color:var(--ink);margin-top:4px;line-height:1.2}
+  .speed-cell .unit{font-size:13px;color:var(--faint)}
+  .speed-status{color:var(--muted);font-size:14.5px;margin:14px 0 0;min-height:22px}
+
+  /* result tables */
+  .results{margin:18px 0 0;border-top:1px solid var(--line)}
+  .results .row{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid var(--line)}
+  .results dt{color:var(--muted);font-size:14.5px;flex:none}
+  .results dd{margin:0;text-align:right;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14.5px;font-weight:500;word-break:break-all}
+
+  /* password meter */
+  .meter{display:flex;gap:5px;margin-top:18px}
+  .meter i{flex:1;height:8px;background:var(--line);border-radius:99px}
+  .meter i.on-1{background:var(--bad)}
+  .meter i.on-2{background:#d97706}
+  .meter i.on-3{background:#b8a100}
+  .meter i.on-4{background:#4c9a5b}
+  .meter i.on-5{background:var(--ok)}
+  .pw-verdict{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:10px;font-size:15px}
+  .pw-verdict b{font-weight:700}
+  .pw-verdict span{color:var(--muted)}
+  .tips{margin:14px 0 0;padding-left:20px;color:var(--muted);font-size:15px}
+  .tips li{margin:4px 0}
+  .pw-row{display:flex;gap:10px}
+  .pw-row input{flex:1;min-width:0}
+
+  /* ---------- new project tools ---------- */
+  .pws{margin-top:14px;display:grid;gap:10px}
+  .pws div{background:#fdf2f5;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+  .pws b{display:block;font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+  .pws span{color:var(--muted);font-size:15px;line-height:1.5}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .form-grid .full{grid-column:1/-1}
+  .code-out{margin-top:16px;background:#38222c;color:#fbe7ee;border-radius:14px;padding:16px 18px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.65;
+    white-space:pre-wrap;word-break:break-word;max-height:380px;overflow:auto}
+  .demo-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
+  .copy-ok{color:var(--ok);font-size:14.5px;font-weight:600}
+  .dept-row{display:grid;grid-template-columns:1fr 110px 46px;gap:10px;margin-bottom:10px;align-items:end}
+  .dept-row button{padding:10px 0;border-radius:11px}
+  table.plan{width:100%;border-collapse:collapse;margin-top:18px;font-size:14px}
+  table.plan th{text-align:left;color:var(--accent);font-size:12px;letter-spacing:.06em;text-transform:uppercase;
+    padding:8px 8px;border-bottom:2px solid var(--line-dark)}
+  table.plan td{padding:9px 8px;border-bottom:1px solid var(--line);color:var(--muted);vertical-align:top}
+  table.plan td:first-child{color:var(--ink);font-weight:600}
+  table.plan .mono{font-size:13px;color:var(--ink)}
+  .vlan-chip{display:inline-block;background:var(--accent-soft);border:1px solid var(--line);color:var(--accent);
+    border-radius:999px;padding:2px 10px;font-weight:700;font-size:13px}
+  .symptoms{display:flex;flex-wrap:wrap;gap:9px}
+  .symptoms button{background:var(--surface);color:var(--accent);padding:9px 16px;font-size:14.5px;min-height:44px}
+  .symptoms button[aria-pressed="true"]{background:var(--accent);color:#fff}
+  .step-card{margin-top:18px;background:#fdf2f5;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+  .step-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+  .osi-tag{background:var(--pink);color:var(--plum);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:700;letter-spacing:.04em}
+  .step-count{color:var(--faint);font-size:13.5px;font-weight:600}
+  .step-card h4{margin:0 0 6px;font-size:17px}
+  .step-card p{margin:0;color:var(--muted);font-size:15.5px}
+  .step-card p.fix{margin-top:10px;color:var(--ink)}
+  .step-card p.fix b{color:var(--accent)}
+  .progress{height:8px;background:var(--line);border-radius:99px;margin-top:16px;overflow:hidden}
+  .progress i{display:block;height:100%;background:var(--pink-deep);border-radius:99px;transition:width .3s ease}
+  .mini-heading{font-size:21px;margin:44px 0 0}
+  .project.mini{padding-top:26px}
+  .project.mini h3{font-size:19px}
+  .project.mini .proj-icon{width:40px;height:40px;border-radius:12px}
+  .project.mini .proj-icon svg{width:22px;height:22px}
+  @media (max-width:620px){
+    .form-grid{grid-template-columns:1fr}
+    table.plan thead{display:none}
+    table.plan,table.plan tbody,table.plan tr,table.plan td{display:block;width:100%}
+    table.plan tr{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:12px;background:#fffafb}
+    table.plan td{border-bottom:none;padding:4px 0;display:flex;justify-content:space-between;gap:16px;text-align:right}
+    table.plan td::before{content:attr(data-label);color:var(--faint);font-size:12.5px;font-weight:700;
+      letter-spacing:.05em;text-transform:uppercase;text-align:left;padding-top:2px}
+    table.plan td:first-child{font-size:16px}
+    table.plan td:first-child::before{content:""}
+    .dept-row{grid-template-columns:1fr 92px 46px}
+  }
+  @media (prefers-reduced-motion:reduce){.progress i{transition:none}}
+
+  /* ---------- experience ---------- */
+  .job{display:grid;grid-template-columns:170px 1fr;gap:28px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .job:last-child{border-bottom:none}
+  .job .when{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--accent);font-weight:600;padding-top:5px}
+  .job .when span{display:inline-block;background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+  .job h3{font-size:20px;margin:0}
+  .job .org{color:var(--accent);font-weight:600}
+  .job ul{margin:10px 0 0;padding-left:20px;color:var(--muted)}
+  .job li{margin:4px 0}
+  .job li strong{color:var(--ink);font-weight:600}
+
+  /* ---------- skills / education ---------- */
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:26px}
+  .cols>div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 10px 30px rgba(92,46,66,.05)}
+  .skill-icon{width:44px;height:44px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .skill-icon svg{width:25px;height:25px}
+  .cols h3{font-size:17px;margin:0 0 8px;font-family:inherit;font-weight:700}
+  .cols ul{margin:0;padding:0;list-style:none;color:var(--muted);font-size:15.5px}
+  .cols li{padding:5px 0;border-bottom:1px solid var(--line)}
+  .cols li:last-child{border-bottom:none}
+  .edu-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px;align-items:stretch}
+  .edu-grid>div{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:24px 26px;box-shadow:0 10px 30px rgba(92,46,66,.05)}
+  .edu-grid h3{font-size:19px;margin:0 0 4px}
+  .edu-grid .where{color:var(--muted);margin:0}
+  .edu-grid .year{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;color:var(--accent);font-weight:500}
+  .course{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+  .course:first-of-type{margin-top:6px}
+  .course:last-child{border-bottom:none}
+  .course b{font-weight:600;font-size:15.5px;display:block;line-height:1.4}
+  .course span{color:var(--faint);font-size:13.5px}
+  .course .yr{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--accent);font-size:13.5px;flex:none}
+  .note{color:var(--faint);font-size:14px;margin:12px 0 0}
+
+  /* ---------- contact / footer ---------- */
+  .contact{margin-top:64px;background:#fbe7ee;border:1px solid var(--line);border-radius:24px;padding:36px 38px;position:relative;overflow:hidden}
+  .contact .dots{position:absolute;right:22px;top:18px;opacity:.85}
+  .contact h2{border-bottom:none;padding-bottom:0;font-size:27px}
+  .contact h2::after{display:none}
+  .contact p{color:var(--muted);max-width:40em;margin:10px 0 0}
+  .contact-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px;align-items:center}
+  .contact-actions a.btn{
+    display:inline-flex;align-items:center;min-height:46px;padding:10px 22px;border-radius:999px;
+    font-weight:600;font-size:15.5px;text-decoration:none;
+    background:var(--accent);color:#fff;border:1px solid var(--accent);
+  }
+  .contact-actions a.btn:hover{background:var(--accent-dark)}
+  .copy-note{color:var(--ok);font-size:14.5px;font-weight:600;min-height:22px;margin:12px 0 0}
+  footer{
+    margin-top:48px;padding:22px 0 40px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:14px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  }
+  footer a{color:var(--muted);text-underline-offset:3px;padding:4px 0;display:inline-block}
+
+  @media (max-width:860px){
+    .intro{padding-top:44px}
+    .intro-grid{grid-template-columns:1fr;gap:36px}
+    .project-grid{grid-template-columns:1fr;gap:22px}
+    .cols{grid-template-columns:1fr;gap:18px}
+    .facts dl{grid-template-columns:repeat(2,1fr);column-gap:28px}
+    .facts .row:nth-last-child(-n+3){border-bottom:1px solid var(--line)}
+    .facts .row:nth-last-child(-n+2){border-bottom:none}
+    .edu-grid{grid-template-columns:1fr;gap:30px}
+    .job{grid-template-columns:1fr;gap:6px}
+    .job .when{padding-top:0}
+    section{padding-top:44px}
+  }
+  @media (max-width:620px){
+    nav a:nth-child(2),nav a:nth-child(4){display:none}
+    .brand span:not(.brand-dot){display:none}
+  }
+  @media (max-width:480px){
+    .wrap{width:calc(100% - 36px)}
+    .demo{padding:18px 16px}
+    .speed-cell .value{font-size:21px}
+    .speed-cell{padding:13px 8px}
+    .contact-actions button,.contact-actions a.btn{width:100%;justify-content:center}
+    .facts{padding:4px 20px}
+    .facts dl{grid-template-columns:1fr}
+    .facts .row{border-bottom:1px solid var(--line)!important}
+    .facts .row:last-child{border-bottom:none!important}
+    .contact{padding:28px 22px}
+    .contact .dots{display:none}
+    .pw-row{flex-direction:column}
+    .pw-row button{width:100%}
+    #speedBtn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-in">
+    <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Malaak <span>— Networks &amp; Data Security</span></a>
+    <nav aria-label="Page sections">
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="top">
+
+  <!-- INTRO -->
+  <div class="intro">
+    <div class="intro-grid">
+      <div>
+        <h1>Malaak<svg class="wave" viewBox="0 0 60 16" aria-hidden="true" focusable="false"><path d="M2 11c8-8 14-8 22 0s14 8 22 0 10-6 12-4" fill="none" stroke="#f0aec3" stroke-width="5" stroke-linecap="round"/></svg></h1>
+        <p class="role">IT Support &amp; Network Engineering</p>
+        <p class="lede"><strong>Networks &amp; Data Security graduate</strong> (Arab Open University Oman, 2025) with hands-on trainee experience in Active Directory, support ticketing, hardware troubleshooting, and Aruba switch configuration. Based in Al Suwaiq, Oman, and open to relocation.</p>
+        <div class="hero-tags" aria-label="Highlights">
+          <span>Networks</span><span>Data Security</span><span>Active Directory</span><span>Aruba Switching</span>
+        </div>
+        <p class="contact-line">
+          <a href="mailto:malaak.dev@gmail.com">malaak.dev@gmail.com</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="https://www.linkedin.com/in/malaak-dev" target="_blank" rel="noopener">LinkedIn</a>
+          <span class="sep" aria-hidden="true">|</span>
+          <a href="#projects">Projects below</a>
+        </p>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 540 400" role="presentation" focusable="false">
+          <rect x="4" y="4" width="532" height="392" rx="24" fill="#fdf2f5"/>
+          <circle cx="478" cy="52" r="58" fill="#f9dbe4"/>
+          <circle cx="52" cy="352" r="48" fill="#f9dbe4"/>
+          <g fill="#eeb4c6">
+            <circle cx="42" cy="42" r="4"/><circle cx="66" cy="42" r="4"/><circle cx="90" cy="42" r="4"/>
+            <circle cx="42" cy="66" r="4"/><circle cx="66" cy="66" r="4"/><circle cx="90" cy="66" r="4"/>
+            <circle cx="456" cy="338" r="4"/><circle cx="480" cy="338" r="4"/><circle cx="504" cy="338" r="4"/>
+            <circle cx="456" cy="362" r="4"/><circle cx="480" cy="362" r="4"/><circle cx="504" cy="362" r="4"/>
+          </g>
+          <!-- links -->
+          <g stroke="#e3a4ba" stroke-width="3" stroke-linecap="round">
+            <line x1="228" y1="168" x2="138" y2="118"/>
+            <line x1="314" y1="168" x2="402" y2="118"/>
+            <line x1="228" y1="222" x2="140" y2="276"/>
+            <line x1="314" y1="222" x2="400" y2="276"/>
+            <line x1="270" y1="158" x2="270" y2="104"/>
+          </g>
+          <g fill="#d96b8f">
+            <circle cx="183" cy="143" r="5"/><circle cx="358" cy="143" r="5"/>
+            <circle cx="184" cy="249" r="5"/><circle cx="357" cy="249" r="5"/>
+            <circle cx="270" cy="131" r="5"/>
+          </g>
+          <!-- wifi node -->
+          <circle cx="270" cy="74" r="31" fill="#ffffff" stroke="#dfb3c1" stroke-width="2"/>
+          <g fill="none" stroke="#9d2c52" stroke-width="4" stroke-linecap="round">
+            <path d="M252 72a25 25 0 0 1 36 0"/>
+            <path d="M259 81a15 15 0 0 1 22 0"/>
+          </g>
+          <circle cx="270" cy="89" r="4" fill="#9d2c52"/>
+          <!-- laptop node -->
+          <circle cx="112" cy="104" r="44" fill="#ffffff" stroke="#dfb3c1" stroke-width="2"/>
+          <rect x="88" y="84" width="48" height="34" rx="5" fill="#fbe7ee" stroke="#9d2c52" stroke-width="3"/>
+          <path d="M82 126h60l-6-8H88z" fill="#9d2c52"/>
+          <path d="M98 101l8-6 8 8 12-10" fill="none" stroke="#d96b8f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- server node -->
+          <circle cx="428" cy="104" r="44" fill="#ffffff" stroke="#dfb3c1" stroke-width="2"/>
+          <g fill="#fbe7ee" stroke="#9d2c52" stroke-width="3">
+            <rect x="402" y="76" width="52" height="17" rx="5"/>
+            <rect x="402" y="98" width="52" height="17" rx="5"/>
+            <rect x="402" y="120" width="52" height="17" rx="5"/>
+          </g>
+          <g fill="#d96b8f"><circle cx="413" cy="84" r="3.5"/><circle cx="413" cy="106" r="3.5"/><circle cx="413" cy="128" r="3.5"/></g>
+          <g stroke="#c98aa0" stroke-width="3" stroke-linecap="round"><line x1="426" y1="84" x2="444" y2="84"/><line x1="426" y1="106" x2="444" y2="106"/><line x1="426" y1="128" x2="444" y2="128"/></g>
+          <!-- phone / support node -->
+          <circle cx="112" cy="292" r="44" fill="#ffffff" stroke="#dfb3c1" stroke-width="2"/>
+          <rect x="96" y="264" width="32" height="56" rx="8" fill="#fbe7ee" stroke="#9d2c52" stroke-width="3"/>
+          <line x1="105" y1="311" x2="119" y2="311" stroke="#9d2c52" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M103 288l6 6 12-13" fill="none" stroke="#d96b8f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- shield node -->
+          <circle cx="428" cy="292" r="44" fill="#ffffff" stroke="#dfb3c1" stroke-width="2"/>
+          <path d="M428 262l24 9v18c0 17-10 28-24 35-14-7-24-18-24-35v-18z" fill="#fbe7ee" stroke="#9d2c52" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M416 293l9 9 17-19" fill="none" stroke="#d96b8f" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- central switch -->
+          <rect x="192" y="156" width="156" height="80" rx="17" fill="#ffffff" stroke="#c98aa0" stroke-width="2.5"/>
+          <rect x="208" y="172" width="70" height="10" rx="5" fill="#f3c3d2"/>
+          <circle cx="322" cy="177" r="6" fill="#7fb98e"/>
+          <g fill="#fdf2f5" stroke="#9d2c52" stroke-width="2.5">
+            <rect x="208" y="196" width="24" height="22" rx="5"/>
+            <rect x="241" y="196" width="24" height="22" rx="5"/>
+            <rect x="274" y="196" width="24" height="22" rx="5"/>
+            <rect x="307" y="196" width="24" height="22" rx="5"/>
+          </g>
+          <g fill="#d96b8f"><circle cx="220" cy="207" r="3.5"/><circle cx="253" cy="207" r="3.5"/><circle cx="286" cy="207" r="3.5"/><circle cx="319" cy="207" r="3.5"/></g>
+          <!-- labels -->
+          <g font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5" font-weight="700" fill="#5c2e42" text-anchor="middle">
+            <rect x="72" y="156" width="80" height="26" rx="13" fill="#ffffff" stroke="#f0d7de"/>
+            <text x="112" y="173">VLANs</text>
+            <rect x="384" y="156" width="88" height="26" rx="13" fill="#ffffff" stroke="#f0d7de"/>
+            <text x="428" y="173">Servers</text>
+            <rect x="66" y="344" width="92" height="26" rx="13" fill="#ffffff" stroke="#f0d7de"/>
+            <text x="112" y="361">IT Support</text>
+            <rect x="386" y="344" width="84" height="26" rx="13" fill="#ffffff" stroke="#f0d7de"/>
+            <text x="428" y="361">Security</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+    <div class="facts">
+        <dl>
+          <div class="row"><dt>Degree</dt><dd>B.Sc. IT &amp; Computing, 2025</dd></div>
+          <div class="row"><dt>Specialisation</dt><dd>Networks &amp; Data Security</dd></div>
+          <div class="row"><dt>Training</dt><dd>Nama Water Services; Al Ahli Bank</dd></div>
+          <div class="row"><dt>Coursework</dt><dd>Cisco CCNA (3 courses)</dd></div>
+          <div class="row"><dt>Location</dt><dd>Al Suwaiq, Oman</dd></div>
+          <div class="row"><dt>Languages</dt><dd>Arabic (native) · English (good)</dd></div>
+        </dl>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about" aria-labelledby="about-h">
+    <h2 id="about-h">About</h2>
+    <div class="prose">
+      <p>I graduated in 2025 with a <strong>B.Sc. in Information Technology and Computing, specialising in Networks &amp; Data Security</strong>, from Arab Open University Oman. My studies covered how networks are built, secured, and supported day to day — routing and switching, TCP/IP, VLANs, and network security — including the full Cisco CCNA course sequence as university coursework.</p>
+      <p>As an <strong>IT trainee at Nama Water Services</strong>, I worked hands-on with Active Directory, support ticketing, hardware troubleshooting, and Aruba switch configuration. Before that, a customer service internship at <strong>Al Ahli Bank</strong> taught me how to help people clearly and patiently — the other half of good IT support.</p>
+      <p>The projects below are working tools you can try right here on the page — a switch configuration generator based on my Aruba work at Nama, an office network planner, and a step-by-step troubleshooting assistant, plus a speed test, subnet calculator, and password checker.</p>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" aria-labelledby="projects-h">
+    <h2 id="projects-h">Projects</h2>
+    <p class="sec-sub">Each project runs live on this page — type in the fields or press the buttons to try it. They mirror the work itself: configuring switches, planning an office network, and working a support problem layer by layer.</p>
+
+    <!-- 1. SWITCH CONFIGURATION GENERATOR -->
+    <article class="project">
+      <div class="project-head">
+        <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect x="3" y="11" width="26" height="11" rx="3.5" fill="#ffffff" stroke="#9d2c52" stroke-width="2.5"/><g fill="#fdf2f5" stroke="#9d2c52" stroke-width="2"><rect x="7" y="15" width="5" height="4" rx="1"/><rect x="14" y="15" width="5" height="4" rx="1"/><rect x="21" y="15" width="5" height="4" rx="1"/></g><path d="M8 8V5M16 8V5M24 8V5M8 27v-3M16 27v-3M24 27v-3" stroke="#d96b8f" stroke-width="2.4" stroke-linecap="round"/></svg></span>
+        <span class="num">01</span>
+        <h3>Switch Configuration Generator</h3>
+        <span class="kind">Network engineering tool</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-desc">
+          <div class="pws">
+            <div><b>Problem</b><span>Setting up a new access switch by hand means typing the same hostname, VLAN, management IP and port commands every time — slow, and one typo can take a floor offline.</span></div>
+            <div><b>What it does</b><span>Fill in the site details and it writes ready-to-paste CLI for Aruba AOS-CX or Cisco IOS: hostname, VLAN, management SVI, default gateway, and access ports assigned to the VLAN. This is the same configuration work I did on Aruba switches at Nama Water Services.</span></div>
+            <div><b>Skills</b><span>VLANs · Aruba AOS-CX &amp; Cisco IOS CLI · IP addressing · switch provisioning</span></div>
+          </div>
+          <p class="tech"><b>Built with:</b> JavaScript — commands are generated and validated in your browser.</p>
+        </div>
+        <div class="demo">
+          <div class="demo-title"><span>Try it live</span><span>Updates as you type</span></div>
+          <div class="form-grid">
+            <div>
+              <label class="field" for="swVendor">Vendor</label>
+              <select id="swVendor">
+                <option value="aruba" selected>Aruba AOS-CX</option>
+                <option value="cisco">Cisco IOS</option>
+              </select>
+            </div>
+            <div>
+              <label class="field" for="swHost">Hostname</label>
+              <input class="mono-input" type="text" id="swHost" value="SW-FLOOR2-01" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label class="field" for="swVlan">VLAN ID</label>
+              <input class="mono-input" type="number" id="swVlan" value="10" min="1" max="4094">
+            </div>
+            <div>
+              <label class="field" for="swVlanName">VLAN name</label>
+              <input class="mono-input" type="text" id="swVlanName" value="USERS" autocomplete="off" spellcheck="false">
+            </div>
+            <div>
+              <label class="field" for="swMgmt">Management IP / CIDR</label>
+              <input class="mono-input" type="text" id="swMgmt" value="192.168.10.2/24" autocomplete="off" spellcheck="false" inputmode="decimal">
+            </div>
+            <div>
+              <label class="field" for="swGw">Default gateway</label>
+              <input class="mono-input" type="text" id="swGw" value="192.168.10.1" autocomplete="off" spellcheck="false" inputmode="decimal">
+            </div>
+            <div>
+              <label class="field" for="swPortFrom">Access ports from</label>
+              <input class="mono-input" type="number" id="swPortFrom" value="1" min="1" max="52">
+            </div>
+            <div>
+              <label class="field" for="swPortTo">…to</label>
+              <input class="mono-input" type="number" id="swPortTo" value="12" min="1" max="52">
+            </div>
+          </div>
+          <p class="error" id="swError" role="alert"></p>
+          <div class="code-out" id="swOut" aria-label="Generated switch commands"></div>
+          <div class="demo-actions">
+            <button type="button" id="swCopy">Copy commands</button>
+            <span class="copy-ok" id="swCopyOk" role="status" aria-live="polite"></span>
+          </div>
+          <p class="demo-note">Review before pasting into a production switch — port naming follows 1/1/x on Aruba and GigabitEthernet1/0/x on Cisco.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2. OFFICE NETWORK PLANNER -->
+    <article class="project">
+      <div class="project-head">
+        <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect x="4" y="5" width="24" height="22" rx="3" fill="#ffffff" stroke="#9d2c52" stroke-width="2.5"/><path d="M4 12h24M13 12v15M4 19.5h24" stroke="#e3a4ba" stroke-width="2.2"/><circle cx="8.5" cy="8.5" r="1.8" fill="#d96b8f"/><path d="M17 16h7M17 23h7" stroke="#9d2c52" stroke-width="2.2" stroke-linecap="round"/></svg></span>
+        <span class="num">02</span>
+        <h3>Office Network Planner</h3>
+        <span class="kind">VLSM design tool</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-desc">
+          <div class="pws">
+            <div><b>Problem</b><span>Giving every department the same /24 wastes addresses and still runs out where the team is biggest. A new office needs subnets sized to each department, with room to grow.</span></div>
+            <div><b>What it does</b><span>Enter the base network and each department's headcount. It allocates variable-length subnets (VLSM), largest first so nothing overlaps, and returns each department's network, gateway, usable range, and a suggested VLAN ID.</span></div>
+            <div><b>Skills</b><span>Subnetting &amp; VLSM · IP address planning · VLAN design</span></div>
+          </div>
+          <p class="tech"><b>Built with:</b> JavaScript — full VLSM calculation in your browser.</p>
+        </div>
+        <div class="demo">
+          <div class="demo-title"><span>Try it live</span><span>Add your own departments</span></div>
+          <label class="field" for="planBase">Base network (CIDR)</label>
+          <input class="mono-input" type="text" id="planBase" value="192.168.10.0/24" autocomplete="off" spellcheck="false" inputmode="decimal">
+          <div id="deptRows" style="margin-top:16px"></div>
+          <div class="demo-actions" style="margin-top:4px">
+            <button type="button" class="secondary" id="deptAdd">+ Add department</button>
+          </div>
+          <p class="error" id="planError" role="alert"></p>
+          <div id="planOut"></div>
+          <p class="demo-note" id="planNote"></p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3. TROUBLESHOOTING ASSISTANT -->
+    <article class="project">
+      <div class="project-head">
+        <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><circle cx="13" cy="13" r="8" fill="#ffffff" stroke="#9d2c52" stroke-width="2.6"/><path d="M19 19l7 7" stroke="#9d2c52" stroke-width="3" stroke-linecap="round"/><path d="M10 13h6M13 10v6" stroke="#d96b8f" stroke-width="2.6" stroke-linecap="round"/></svg></span>
+        <span class="num">03</span>
+        <h3>Network Troubleshooting Assistant</h3>
+        <span class="kind">IT support tool</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-desc">
+          <div class="pws">
+            <div><b>Problem</b><span>“The internet is down” can mean anything from a loose cable to a DNS failure. Jumping to fixes at random wastes the user's time and the ticket stays open.</span></div>
+            <div><b>What it does</b><span>Pick the symptom and work through checks in OSI order — physical first, then addressing, then services — each with what to look for and the likely fix. It ends with what to write in the ticket if it needs escalating, the way I handled support requests at Nama.</span></div>
+            <div><b>Skills</b><span>OSI model · structured troubleshooting · helpdesk &amp; ticketing</span></div>
+          </div>
+          <p class="tech"><b>Built with:</b> JavaScript decision tree — no data leaves your browser.</p>
+        </div>
+        <div class="demo">
+          <div class="demo-title"><span>Try it live</span><span>Pick a symptom to start</span></div>
+          <div class="symptoms" id="symptoms" role="group" aria-label="Choose a symptom"></div>
+          <div id="tsBody"></div>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="mini-heading">More tools</h3>
+    <p class="sec-sub" style="margin-top:8px">Smaller utilities from my coursework, also running live.</p>
+
+    <!-- 4. SPEED TEST -->
+    <article class="project mini">
+      <div class="project-head">
+        <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M5 22a12 12 0 1 1 22 0" fill="none" stroke="#9d2c52" stroke-width="2.6" stroke-linecap="round"/><path d="M16 21l6-8" stroke="#d96b8f" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="21" r="3" fill="#9d2c52"/><g stroke="#c98aa0" stroke-width="2.4" stroke-linecap="round"><line x1="7" y1="16" x2="10" y2="17"/><line x1="16" y1="7" x2="16" y2="10"/><line x1="25" y1="16" x2="22" y2="17"/></g></svg></span>
+        <span class="num">04</span>
+        <h3>Network Speed Test</h3>
+        <span class="kind">Web application</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-desc">
+          <p>A browser-based tool that measures your connection to this site in real time. It sends a series of small requests to measure latency, then repeatedly loads this page itself to estimate download speed from the bytes actually transferred. Upload is not shown: measuring it honestly would need a server to receive the data, and this page runs without one.</p>
+          <ul>
+            <li>Latency measured over five requests to this site; the median is reported</li>
+            <li>Download estimated from real transferred bytes of this page</li>
+            <li>No external test servers — everything runs against this site</li>
+          </ul>
+          <p class="tech"><b>Built with:</b> JavaScript, Fetch API, performance timing</p>
+        </div>
+        <div class="demo">
+          <div class="demo-title"><span>Try it live</span><span>Measures your connection to this site</span></div>
+          <button type="button" id="speedBtn">Start test</button>
+          <div class="speed-results" aria-label="Speed test results">
+            <div class="speed-cell">
+              <div class="label">Ping</div>
+              <div class="value" id="pingVal">—</div>
+              <div class="unit">milliseconds</div>
+            </div>
+            <div class="speed-cell">
+              <div class="label">Download (est.)</div>
+              <div class="value" id="downVal">—</div>
+              <div class="unit">Mbps</div>
+            </div>
+          </div>
+          <p class="speed-status" id="speedStatus" role="status" aria-live="polite">Press “Start test” — it takes a few seconds, reloads this page a few times, and uses roughly 1 MB of data.</p>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5. SUBNET CALCULATOR -->
+    <article class="project mini">
+      <div class="project-head">
+        <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><g stroke="#e3a4ba" stroke-width="2.4"><line x1="16" y1="16" x2="7" y2="8"/><line x1="16" y1="16" x2="25" y2="8"/><line x1="16" y1="16" x2="7" y2="25"/><line x1="16" y1="16" x2="25" y2="25"/></g><circle cx="16" cy="16" r="5" fill="#9d2c52"/><g fill="#ffffff" stroke="#9d2c52" stroke-width="2.4"><circle cx="7" cy="8" r="4"/><circle cx="25" cy="8" r="4"/><circle cx="7" cy="25" r="4"/><circle cx="25" cy="25" r="4"/></g></svg></span>
+        <span class="num">05</span>
+        <h3>Subnet Calculator</h3>
+        <span class="kind">Networking tool</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-desc">
+          <p>Enter any IPv4 address and prefix length to work out the subnet it belongs to — the same calculation used when planning VLANs and IP addressing on a real network.</p>
+          <ul>
+            <li>Network and broadcast addresses</li>
+            <li>First and last usable host addresses</li>
+            <li>Subnet mask, wildcard mask, and host count</li>
+            <li>Private / public address detection</li>
+          </ul>
+          <p class="tech"><b>Built with:</b> JavaScript, bitwise IP arithmetic</p>
+        </div>
+        <div class="demo">
+          <div class="demo-title"><span>Try it live</span><span>Updates as you type</span></div>
+          <div class="field-row">
+            <div class="grow">
+              <label class="field" for="ipInput">IP address</label>
+              <input class="mono-input" type="text" id="ipInput" value="192.168.1.10" inputmode="decimal" autocomplete="off" spellcheck="false">
+            </div>
+            <div class="narrow">
+              <label class="field" for="cidrInput">Prefix (CIDR)</label>
+              <select id="cidrInput" aria-label="Prefix length"></select>
+            </div>
+          </div>
+          <p class="error" id="subnetError" role="alert"></p>
+          <dl class="results" id="subnetResults">
+            <div class="row"><dt>Network address</dt><dd id="rNetwork">—</dd></div>
+            <div class="row"><dt>Broadcast address</dt><dd id="rBroadcast">—</dd></div>
+            <div class="row"><dt>Usable range</dt><dd id="rRange">—</dd></div>
+            <div class="row"><dt>Usable hosts</dt><dd id="rHosts">—</dd></div>
+            <div class="row"><dt>Subnet mask</dt><dd id="rMask">—</dd></div>
+            <div class="row"><dt>Wildcard mask</dt><dd id="rWildcard">—</dd></div>
+            <div class="row"><dt>Address type</dt><dd id="rType">—</dd></div>
+          </dl>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6. PASSWORD CHECKER -->
+    <article class="project mini">
+      <div class="project-head">
+        <span class="proj-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 3l10 4v8c0 7-4.2 11.4-10 14C10.2 26.4 6 22 6 15V7z" fill="#ffffff" stroke="#9d2c52" stroke-width="2.6" stroke-linejoin="round"/><circle cx="16" cy="14" r="3.4" fill="#d96b8f"/><path d="M16 17v5" stroke="#9d2c52" stroke-width="3" stroke-linecap="round"/></svg></span>
+        <span class="num">06</span>
+        <h3>Password Strength Checker</h3>
+        <span class="kind">Security tool</span>
+      </div>
+      <div class="project-grid">
+        <div class="project-desc">
+          <p>Analyses a password the way an attacker would: it estimates entropy from length and character variety, then penalises predictable patterns such as sequences, repeated characters, and common words.</p>
+          <ul>
+            <li>Entropy estimate in bits</li>
+            <li>Rough offline crack-time estimate</li>
+            <li>Specific tips based on what it finds</li>
+          </ul>
+          <p class="tech"><b>Built with:</b> JavaScript — analysis runs entirely in your browser; nothing you type is sent anywhere.</p>
+        </div>
+        <div class="demo">
+          <div class="demo-title"><span>Try it live</span><span>Nothing leaves your browser</span></div>
+          <label class="field" for="pwInput">Type a password to check</label>
+          <div class="pw-row">
+            <input type="password" id="pwInput" autocomplete="off" spellcheck="false" placeholder="e.g. try a weak one, then a strong one">
+            <button type="button" class="secondary" id="pwToggle" aria-pressed="false">Show</button>
+          </div>
+          <div class="meter" id="pwMeter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="pw-verdict">
+            <b id="pwLabel">Waiting for input</b>
+            <span id="pwEntropy"></span>
+          </div>
+          <p class="demo-note" id="pwCrack" style="margin-top:6px"></p>
+          <ul class="tips" id="pwTips"></ul>
+        </div>
+      </div>
+    </article>
+
+    <p class="note" style="margin-top:26px">Earlier coursework also included a full website developed as my graduation project (Grade A) and a virtualised Windows Server / Active Directory home lab on VMware.</p>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" aria-labelledby="experience-h">
+    <h2 id="experience-h">Experience</h2>
+    <article class="job">
+      <div class="when"><span>Jul – Sep 2026</span></div>
+      <div>
+        <h3>IT Trainee</h3>
+        <span class="org">Nama Water Services</span>
+        <ul>
+          <li>Administered user accounts and access in <strong>Active Directory</strong></li>
+          <li>Handled support requests through the <strong>ticketing system</strong>, from logging to resolution</li>
+          <li>Provided <strong>hardware support</strong> and troubleshooting for staff devices</li>
+          <li>Configured <strong>Aruba switches</strong> — VLANs and IP addressing</li>
+          <li>Set up <strong>POS systems</strong> for operational use</li>
+        </ul>
+      </div>
+    </article>
+    <article class="job">
+      <div class="when"><span>Apr – May 2025</span></div>
+      <div>
+        <h3>Customer Service Intern</h3>
+        <span class="org">Al Ahli Bank</span>
+        <ul>
+          <li>Assisted customers with enquiries and everyday banking services</li>
+          <li>Built the communication and patience that good user support depends on</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" aria-labelledby="skills-h">
+    <h2 id="skills-h">Skills</h2>
+    <div class="cols">
+      <div>
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><rect x="4" y="18" width="24" height="9" rx="3" fill="#ffffff" stroke="#9d2c52" stroke-width="2.5"/><g fill="#d96b8f"><circle cx="10" cy="22.5" r="2"/><circle cx="16" cy="22.5" r="2"/><circle cx="22" cy="22.5" r="2"/></g><path d="M9 13a9 9 0 0 1 14 0M12.5 16a5 5 0 0 1 7 0" fill="none" stroke="#9d2c52" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+        <h3>Networking</h3>
+        <ul>
+          <li>LAN / WAN</li>
+          <li>Routing &amp; Switching</li>
+          <li>TCP/IP</li>
+          <li>VLANs</li>
+          <li>Aruba switch configuration</li>
+          <li>Cisco Packet Tracer</li>
+        </ul>
+      </div>
+      <div>
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M16 3l10 4v8c0 7-4.2 11.4-10 14C10.2 26.4 6 22 6 15V7z" fill="#ffffff" stroke="#9d2c52" stroke-width="2.6" stroke-linejoin="round"/><path d="M11.5 15.5l3.2 3.2 6-6.7" fill="none" stroke="#d96b8f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Security &amp; Systems</h3>
+        <ul>
+          <li>Network security</li>
+          <li>Active Directory</li>
+          <li>Wireshark</li>
+          <li>Windows Server (home lab)</li>
+          <li>VMware virtualisation</li>
+        </ul>
+      </div>
+      <div>
+        <div class="skill-icon" aria-hidden="true"><svg viewBox="0 0 32 32" focusable="false"><path d="M6 19v-3a10 10 0 0 1 20 0v3" fill="none" stroke="#9d2c52" stroke-width="2.6" stroke-linecap="round"/><rect x="4" y="18" width="6" height="9" rx="3" fill="#ffffff" stroke="#9d2c52" stroke-width="2.5"/><rect x="22" y="18" width="6" height="9" rx="3" fill="#ffffff" stroke="#9d2c52" stroke-width="2.5"/><path d="M25 27c0 2-3 3-7 3" fill="none" stroke="#d96b8f" stroke-width="2.6" stroke-linecap="round"/></svg></div>
+        <h3>Support &amp; Tools</h3>
+        <ul>
+          <li>Ticketing systems</li>
+          <li>Hardware troubleshooting</li>
+          <li>Microsoft Office</li>
+          <li>Customer service</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education" aria-labelledby="education-h">
+    <h2 id="education-h">Education &amp; Courses</h2>
+    <div class="edu-grid">
+      <div>
+        <h3>B.Sc. Information Technology and Computing</h3>
+        <p class="where">Specialisation: Networks &amp; Data Security<br>Arab Open University Oman</p>
+        <p class="note"><span class="year">Graduated 2025</span> · Graduation project — full website development — awarded Grade A.</p>
+      </div>
+      <div>
+        <h3 style="font-family:inherit;font-size:16px;font-weight:700">Cisco CCNA coursework</h3>
+        <div class="course">
+          <div><b>CCNA: Introduction to Networks</b><span>Coursework</span></div>
+          <span class="yr">2023</span>
+        </div>
+        <div class="course">
+          <div><b>CCNA: Switching, Routing &amp; Wireless Essentials</b><span>Coursework</span></div>
+          <span class="yr">2024</span>
+        </div>
+        <div class="course">
+          <div><b>CCNA: Enterprise Networking, Security &amp; Automation</b><span>Coursework</span></div>
+          <span class="yr">2024</span>
+        </div>
+        <p class="note">Completed as university coursework covering the full CCNA curriculum.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" aria-labelledby="contact-h" style="padding-top:0">
+    <div class="contact">
+      <svg class="dots" width="96" height="48" viewBox="0 0 96 48" aria-hidden="true" focusable="false"><g fill="#eeb4c6"><circle cx="8" cy="8" r="4"/><circle cx="32" cy="8" r="4"/><circle cx="56" cy="8" r="4"/><circle cx="80" cy="8" r="4"/><circle cx="8" cy="32" r="4"/><circle cx="32" cy="32" r="4"/><circle cx="56" cy="32" r="4"/><circle cx="80" cy="32" r="4"/></g></svg>
+      <h2 id="contact-h">Contact</h2>
+      <p>I am available for roles in IT support and network engineering, based in Al Suwaiq, Oman, and open to relocation. The fastest way to reach me is email or LinkedIn.</p>
+      <div class="contact-actions">
+        <a class="btn" href="mailto:malaak.dev@gmail.com">malaak.dev@gmail.com</a>
+        <button type="button" class="secondary" id="copyBtn">Copy email address</button>
+        <a class="btn secondary" href="https://www.linkedin.com/in/malaak-dev" target="_blank" rel="noopener" style="background:var(--surface);color:var(--accent)">LinkedIn profile</a>
+      </div>
+      <p class="copy-note" id="copyNote" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="yr">2026</span> Malaak · Al Suwaiq, Oman</span>
+    <span>
+      <a href="mailto:malaak.dev@gmail.com">Email</a> ·
+      <a href="https://www.linkedin.com/in/malaak-dev" target="_blank" rel="noopener">LinkedIn</a> ·
+      <a href="#top">Back to top</a>
+    </span>
+  </footer>
+</main>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* ---------------- copy email ---------------- */
+  var copyBtn = document.getElementById('copyBtn');
+  var copyNote = document.getElementById('copyNote');
+  copyBtn.addEventListener('click', function () {
+    var email = 'malaak.dev@gmail.com';
+    function done(ok) {
+      copyNote.textContent = ok ? 'Email address copied.' : 'Copy did not work here — the address is ' + email;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(function(){done(true);}, function(){done(false);});
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { done(document.execCommand('copy')); } catch (e) { done(false); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------------- 1. network speed test (same-origin only) ----------------
+     Measures the visitor's connection to this site: latency from repeated
+     requests for this page, download estimated from the bytes transferred
+     while loading this page repeatedly. No external servers are contacted. */
+  var speedBtn = document.getElementById('speedBtn');
+  var speedStatus = document.getElementById('speedStatus');
+  var pingVal = document.getElementById('pingVal');
+  var downVal = document.getElementById('downVal');
+
+  function fmtMbps(mbps) {
+    if (!isFinite(mbps) || mbps <= 0) return '—';
+    return mbps >= 100 ? String(Math.round(mbps)) : mbps.toFixed(1);
+  }
+  function median(arr) {
+    var s = arr.slice().sort(function (a, b) { return a - b; });
+    var mid = Math.floor(s.length / 2);
+    return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
+  }
+  function fetchWithTimeout(url, options, ms) {
+    var ctrl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = null;
+    if (ctrl) {
+      options = options || {};
+      options.signal = ctrl.signal;
+      timer = setTimeout(function () { ctrl.abort(); }, ms);
+    }
+    return fetch(url, options).then(function (res) {
+      if (timer) clearTimeout(timer);
+      return res;
+    }, function (err) {
+      if (timer) clearTimeout(timer);
+      throw err;
+    });
+  }
+  /* A cache-busting query on a relative URL re-requests this very page. */
+  function pageUrl(tag) {
+    return '?' + tag + '=' + Date.now() + '-' + Math.random().toString(36).slice(2);
+  }
+
+  function measurePing() {
+    var times = [];
+    var chain = Promise.resolve();
+    for (var i = 0; i < 5; i++) {
+      (function () {
+        chain = chain.then(function () {
+          var t0 = performance.now();
+          return fetchWithTimeout(pageUrl('ping'), { cache: 'no-store' }, 8000)
+            .then(function (res) {
+              times.push(performance.now() - t0);
+              if (res.body && res.body.cancel) {
+                try { res.body.cancel(); } catch (e) { /* ignore */ }
+              }
+            })
+            .catch(function () { /* skip failed sample */ });
+        });
+      })();
+    }
+    return chain.then(function () {
+      if (!times.length) throw new Error('ping failed');
+      return median(times);
+    });
+  }
+
+  function measureDownload() {
+    var targetBytes = 1000000;   /* stop after ~1 MB of page loads */
+    var maxMs = 8000;            /* or after 8 seconds, whichever is first */
+    var startEntries = 0;
+    try { startEntries = performance.getEntriesByType('resource').length; } catch (e) { /* ignore */ }
+    var received = 0;
+    var t0 = performance.now();
+
+    function worker() {
+      if (received >= targetBytes || performance.now() - t0 > maxMs) {
+        return Promise.resolve();
+      }
+      return fetchWithTimeout(pageUrl('dl'), { cache: 'no-store' }, 15000)
+        .then(function (res) {
+          if (!res.ok) throw new Error('download failed');
+          return res.arrayBuffer();
+        })
+        .then(function (buf) {
+          received += buf.byteLength;
+          return worker();
+        })
+        .catch(function () { return null; });
+    }
+
+    var workers = [];
+    for (var i = 0; i < 4; i++) workers.push(worker());
+
+    return Promise.all(workers).then(function () {
+      var secs = (performance.now() - t0) / 1000;
+      if (!received || secs <= 0) throw new Error('download failed');
+      /* Prefer the browser's own transferred-byte count (compressed size
+         plus headers) when it is available; fall back to bytes received. */
+      var transferred = 0;
+      try {
+        performance.getEntriesByType('resource').slice(startEntries).forEach(function (entry) {
+          if (entry.name.indexOf('dl=') !== -1 && entry.transferSize) {
+            transferred += entry.transferSize;
+          }
+        });
+      } catch (e) { /* ignore */ }
+      var bytes = transferred > 0 ? transferred : received;
+      return (bytes * 8) / secs / 1000000;
+    });
+  }
+
+  speedBtn.addEventListener('click', function () {
+    speedBtn.disabled = true;
+    speedBtn.textContent = 'Testing…';
+    pingVal.textContent = '…'; downVal.textContent = '…';
+    var failures = [];
+
+    speedStatus.textContent = 'Measuring ping…';
+    measurePing().then(function (ms) {
+      pingVal.textContent = String(Math.round(ms));
+    }).catch(function () {
+      pingVal.textContent = '—'; failures.push('ping');
+    }).then(function () {
+      speedStatus.textContent = 'Estimating download speed…';
+      return measureDownload().then(function (mbps) {
+        downVal.textContent = fmtMbps(mbps);
+      }).catch(function () {
+        downVal.textContent = '—'; failures.push('download');
+      });
+    }).then(function () {
+      speedBtn.disabled = false;
+      speedBtn.textContent = 'Run again';
+      if (failures.length === 2) {
+        speedStatus.textContent = 'The test could not measure your connection from this browser — it works by reloading this page, which appears to be blocked here. Check your connection and try again.';
+      } else if (failures.length) {
+        speedStatus.textContent = 'Done. The ' + failures.join(' and ') + ' measurement could not be completed from this browser; the other result is a real measurement.';
+      } else {
+        speedStatus.textContent = 'Done — download is an estimate from repeatedly loading this page, so it reflects your connection to this site and may understate your maximum speed.';
+      }
+    });
+  });
+
+  /* ---------------- 2. subnet calculator ---------------- */
+  var ipInput = document.getElementById('ipInput');
+  var cidrInput = document.getElementById('cidrInput');
+  var subnetError = document.getElementById('subnetError');
+  for (var c = 0; c <= 32; c++) {
+    var opt = document.createElement('option');
+    opt.value = c; opt.textContent = '/' + c;
+    if (c === 24) opt.selected = true;
+    cidrInput.appendChild(opt);
+  }
+  function ipToInt(parts) {
+    return ((parts[0] << 24) | (parts[1] << 16) | (parts[2] << 8) | parts[3]) >>> 0;
+  }
+  function intToIp(n) {
+    return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+  }
+  function parseIp(str) {
+    var parts = str.trim().split('.');
+    if (parts.length !== 4) return null;
+    var nums = [];
+    for (var i = 0; i < 4; i++) {
+      if (!/^\d{1,3}$/.test(parts[i])) return null;
+      var n = parseInt(parts[i], 10);
+      if (n > 255) return null;
+      if (parts[i].length > 1 && parts[i][0] === '0') return null;
+      nums.push(n);
+    }
+    return nums;
+  }
+  function addressType(parts) {
+    var a = parts[0], b = parts[1];
+    if (a === 10) return 'Private (RFC 1918)';
+    if (a === 172 && b >= 16 && b <= 31) return 'Private (RFC 1918)';
+    if (a === 192 && b === 168) return 'Private (RFC 1918)';
+    if (a === 127) return 'Loopback';
+    if (a === 169 && b === 254) return 'Link-local (APIPA)';
+    if (a >= 224 && a <= 239) return 'Multicast';
+    if (a === 0) return 'Reserved (“this” network)';
+    if (a >= 240) return 'Reserved';
+    return 'Public';
+  }
+  function calcSubnet() {
+    var parts = parseIp(ipInput.value);
+    var cidr = parseInt(cidrInput.value, 10);
+    var ids = ['rNetwork','rBroadcast','rRange','rHosts','rMask','rWildcard','rType'];
+    if (!parts) {
+      subnetError.textContent = 'Enter a valid IPv4 address, for example 192.168.1.10';
+      subnetError.className = 'error show';
+      ids.forEach(function (id) { document.getElementById(id).textContent = '—'; });
+      return;
+    }
+    subnetError.className = 'error';
+    var ip = ipToInt(parts);
+    var mask = cidr === 0 ? 0 : (0xFFFFFFFF << (32 - cidr)) >>> 0;
+    var network = (ip & mask) >>> 0;
+    var broadcast = (network | (~mask >>> 0)) >>> 0;
+    var total = Math.pow(2, 32 - cidr);
+    var usable, first, last;
+    if (cidr === 32) { usable = 1; first = network; last = network; }
+    else if (cidr === 31) { usable = 2; first = network; last = broadcast; }
+    else { usable = total - 2; first = network + 1; last = broadcast - 1; }
+
+    document.getElementById('rNetwork').textContent = intToIp(network) + '/' + cidr;
+    document.getElementById('rBroadcast').textContent = cidr === 32 ? '— (host route)' : intToIp(broadcast);
+    document.getElementById('rRange').textContent = intToIp(first) + ' – ' + intToIp(last);
+    document.getElementById('rHosts').textContent =
+      usable.toLocaleString('en-US') + (cidr === 31 ? ' (point-to-point, RFC 3021)' : '');
+    document.getElementById('rMask').textContent = intToIp(mask);
+    document.getElementById('rWildcard').textContent = intToIp((~mask) >>> 0);
+    document.getElementById('rType').textContent = addressType(parts);
+  }
+  ipInput.addEventListener('input', calcSubnet);
+  cidrInput.addEventListener('change', calcSubnet);
+  calcSubnet();
+
+  /* ---------------- 3. password strength checker ---------------- */
+  var pwInput = document.getElementById('pwInput');
+  var pwToggle = document.getElementById('pwToggle');
+  var pwMeter = document.getElementById('pwMeter').children;
+  var pwLabel = document.getElementById('pwLabel');
+  var pwEntropy = document.getElementById('pwEntropy');
+  var pwCrack = document.getElementById('pwCrack');
+  var pwTips = document.getElementById('pwTips');
+
+  pwToggle.addEventListener('click', function () {
+    var showing = pwInput.type === 'text';
+    pwInput.type = showing ? 'password' : 'text';
+    pwToggle.textContent = showing ? 'Show' : 'Hide';
+    pwToggle.setAttribute('aria-pressed', String(!showing));
+    pwInput.focus();
+  });
+
+  var COMMON = ['password','123456','qwerty','letmein','admin','welcome','monkey','dragon',
+    'football','iloveyou','abc123','111111','123123','sunshine','master','shadow',
+    'superman','trustno1','oman','muscat','malaak','computer','internet','login'];
+
+  function analysePassword(pw) {
+    var tips = [];
+    var pool = 0;
+    if (/[a-z]/.test(pw)) pool += 26;
+    if (/[A-Z]/.test(pw)) pool += 26;
+    if (/[0-9]/.test(pw)) pool += 10;
+    if (/[^A-Za-z0-9]/.test(pw)) pool += 33;
+    var entropy = pool ? pw.length * (Math.log(pool) / Math.log(2)) : 0;
+
+    var lower = pw.toLowerCase();
+    var hasCommon = COMMON.some(function (w) { return lower.indexOf(w) !== -1; });
+    if (hasCommon) { entropy -= 18; tips.push('It contains a very common word or pattern that appears in password dictionaries.'); }
+
+    var seq = /(?:abc|bcd|cde|def|efg|fgh|ghi|hij|ijk|jkl|klm|lmn|mno|nop|opq|pqr|qrs|rst|stu|tuv|uvw|vwx|wxy|xyz|012|123|234|345|456|567|678|789)/i;
+    if (seq.test(pw)) { entropy -= 8; tips.push('It contains a keyboard/alphabet sequence like “abc” or “123”, which attackers try early.'); }
+
+    if (/(.)\1{2,}/.test(pw)) { entropy -= 6; tips.push('It repeats the same character several times in a row.'); }
+
+    if (/^(19|20)\d\d$/.test(pw) || /(19|20)\d\d/.test(pw)) {
+      entropy -= 5; tips.push('It looks like it contains a year — dates are easy to guess.');
+    }
+    if (pw.length < 12) tips.push('Make it at least 12 characters — length helps more than symbols.');
+    if (!/[A-Z]/.test(pw) || !/[a-z]/.test(pw)) tips.push('Mix upper- and lower-case letters.');
+    if (!/[0-9]/.test(pw)) tips.push('Add a number somewhere other than the end.');
+    if (!/[^A-Za-z0-9]/.test(pw)) tips.push('Add a symbol such as !, #, or -.');
+    if (pw.length >= 16 && !hasCommon) tips.push('Good length — a long passphrase like this is the right approach.');
+
+    entropy = Math.max(0, entropy);
+    return { entropy: entropy, tips: tips };
+  }
+
+  function crackTime(entropy) {
+    /* Assume an offline attack at 10 billion guesses/second (fast hash, modern GPU rig). */
+    var seconds = Math.pow(2, Math.max(0, entropy - 1)) / 1e10;
+    if (seconds < 1) return 'under a second';
+    if (seconds < 60) return 'about ' + Math.round(seconds) + ' seconds';
+    if (seconds < 3600) return 'about ' + Math.round(seconds / 60) + ' minutes';
+    if (seconds < 86400) return 'about ' + Math.round(seconds / 3600) + ' hours';
+    if (seconds < 31557600) return 'about ' + Math.round(seconds / 86400) + ' days';
+    var years = seconds / 31557600;
+    if (years < 1000) return 'about ' + Math.round(years) + ' years';
+    if (years < 1e6) return 'about ' + Math.round(years / 1000).toLocaleString('en-US') + ' thousand years';
+    if (years < 1e9) return 'about ' + Math.round(years / 1e6).toLocaleString('en-US') + ' million years';
+    return 'far longer than the age of the universe';
+  }
+
+  function updatePassword() {
+    var pw = pwInput.value;
+    var i;
+    if (!pw) {
+      for (i = 0; i < pwMeter.length; i++) pwMeter[i].className = '';
+      pwLabel.textContent = 'Waiting for input';
+      pwEntropy.textContent = '';
+      pwCrack.textContent = '';
+      pwTips.innerHTML = '';
+      return;
+    }
+    var result = analysePassword(pw);
+    var e = result.entropy;
+    var score, label;
+    if (e < 28) { score = 1; label = 'Very weak'; }
+    else if (e < 40) { score = 2; label = 'Weak'; }
+    else if (e < 60) { score = 3; label = 'Fair'; }
+    else if (e < 85) { score = 4; label = 'Strong'; }
+    else { score = 5; label = 'Very strong'; }
+
+    for (i = 0; i < pwMeter.length; i++) {
+      pwMeter[i].className = i < score ? 'on-' + score : '';
+    }
+    pwLabel.textContent = label;
+    pwEntropy.textContent = '≈ ' + Math.round(e) + ' bits of entropy · ' + pw.length + ' characters';
+    pwCrack.textContent = 'Estimated time to crack offline (fast hash, 10 billion guesses/sec): ' + crackTime(e) + '.';
+    pwTips.innerHTML = '';
+    result.tips.slice(0, 4).forEach(function (tip) {
+      var li = document.createElement('li');
+      li.textContent = tip;
+      pwTips.appendChild(li);
+    });
+  }
+  pwInput.addEventListener('input', updatePassword);
+  updatePassword();
+</script>
+<script>
+  /* ================= 1. switch configuration generator ================= */
+  var swEls = {};
+  ['swVendor','swHost','swVlan','swVlanName','swMgmt','swGw','swPortFrom','swPortTo'].forEach(function (id) {
+    swEls[id] = document.getElementById(id);
+  });
+  var swOut = document.getElementById('swOut');
+  var swError = document.getElementById('swError');
+  var swCopyOk = document.getElementById('swCopyOk');
+  var swCommands = '';
+
+  function parseCidr(str) {
+    var m = /^\s*(\d{1,3}(?:\.\d{1,3}){3})\/(\d{1,2})\s*$/.exec(str || '');
+    if (!m) return null;
+    var parts = parseIp(m[1]);
+    var cidr = parseInt(m[2], 10);
+    if (!parts || cidr > 32) return null;
+    return { parts: parts, ip: ipToInt(parts), cidr: cidr };
+  }
+  function maskOf(cidr) { return cidr === 0 ? 0 : (0xFFFFFFFF << (32 - cidr)) >>> 0; }
+
+  function genSwitch() {
+    var vendor = swEls.swVendor.value;
+    var host = swEls.swHost.value.trim();
+    var vlan = parseInt(swEls.swVlan.value, 10);
+    var vlanName = swEls.swVlanName.value.trim();
+    var mgmt = parseCidr(swEls.swMgmt.value);
+    var gwParts = parseIp(swEls.swGw.value);
+    var from = parseInt(swEls.swPortFrom.value, 10);
+    var to = parseInt(swEls.swPortTo.value, 10);
+    var err = '';
+    if (!/^[A-Za-z0-9][A-Za-z0-9-]{0,62}$/.test(host)) err = 'Hostname: letters, numbers and hyphens only, starting with a letter or number.';
+    else if (!(vlan >= 1 && vlan <= 4094)) err = 'VLAN ID must be between 1 and 4094.';
+    else if (!/^[A-Za-z0-9_-]{1,32}$/.test(vlanName)) err = 'VLAN name: up to 32 letters, numbers, hyphens or underscores — no spaces.';
+    else if (!mgmt || mgmt.cidr < 1 || mgmt.cidr > 30) err = 'Management IP needs a prefix between /1 and /30, for example 192.168.10.2/24.';
+    else if (!gwParts) err = 'Enter a valid default gateway IP address.';
+    else if (ipToInt(gwParts) === mgmt.ip) err = 'The gateway cannot be the same address as the switch itself.';
+    else if (((ipToInt(gwParts) & maskOf(mgmt.cidr)) >>> 0) !== ((mgmt.ip & maskOf(mgmt.cidr)) >>> 0))
+      err = 'The gateway is outside the management subnet — check the IP and prefix.';
+    else if (!(from >= 1 && to <= 52 && from <= to)) err = 'Port range must run from a lower to a higher port, between 1 and 52.';
+
+    if (err) {
+      swError.textContent = err; swError.className = 'error show';
+      swOut.textContent = 'Fix the highlighted detail above and the commands will appear here.';
+      swCommands = ''; return;
+    }
+    swError.className = 'error';
+    var mgmtIp = intToIp(mgmt.ip), gw = intToIp(ipToInt(gwParts));
+    var lines;
+    if (vendor === 'aruba') {
+      var ports = from === to ? '1/1/' + from : '1/1/' + from + '-1/1/' + to;
+      lines = [
+        '! Aruba AOS-CX — ' + host,
+        'configure terminal',
+        'hostname ' + host,
+        'vlan ' + vlan,
+        '    name ' + vlanName,
+        '    exit',
+        'interface vlan ' + vlan,
+        '    ip address ' + mgmtIp + '/' + mgmt.cidr,
+        '    exit',
+        'ip route 0.0.0.0/0 ' + gw,
+        'interface ' + ports,
+        '    description Access ports — VLAN ' + vlan + ' (' + vlanName + ')',
+        '    no routing',
+        '    vlan access ' + vlan,
+        '    spanning-tree port-type admin-edge',
+        '    no shutdown',
+        '    exit',
+        'end',
+        'write memory'
+      ];
+    } else {
+      var iface = from === to
+        ? 'interface GigabitEthernet1/0/' + from
+        : 'interface range GigabitEthernet1/0/' + from + ' - ' + to;
+      lines = [
+        '! Cisco IOS — ' + host,
+        'enable',
+        'configure terminal',
+        'hostname ' + host,
+        'vlan ' + vlan,
+        ' name ' + vlanName,
+        'exit',
+        'interface Vlan' + vlan,
+        ' ip address ' + mgmtIp + ' ' + intToIp(maskOf(mgmt.cidr)),
+        ' no shutdown',
+        'exit',
+        'ip default-gateway ' + gw,
+        iface,
+        ' description Access ports - VLAN ' + vlan + ' (' + vlanName + ')',
+        ' switchport mode access',
+        ' switchport access vlan ' + vlan,
+        ' spanning-tree portfast',
+        ' no shutdown',
+        'exit',
+        'end',
+        'write memory'
+      ];
+    }
+    swCommands = lines.join('\n');
+    swOut.textContent = swCommands;
+    swCopyOk.textContent = '';
+  }
+  Object.keys(swEls).forEach(function (id) {
+    swEls[id].addEventListener('input', genSwitch);
+    swEls[id].addEventListener('change', genSwitch);
+  });
+  genSwitch();
+
+  document.getElementById('swCopy').addEventListener('click', function () {
+    if (!swCommands) { swCopyOk.textContent = 'Nothing to copy yet — fix the fields first.'; return; }
+    function done(ok) { swCopyOk.textContent = ok ? 'Commands copied — paste them into the switch console.' : 'Copy did not work in this browser; select the text above instead.'; }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(swCommands).then(function () { done(true); }, function () { done(false); });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = swCommands; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { done(document.execCommand('copy')); } catch (e) { done(false); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ================= 2. office network planner (VLSM) ================= */
+  var deptRows = document.getElementById('deptRows');
+  var planBase = document.getElementById('planBase');
+  var planError = document.getElementById('planError');
+  var planOut = document.getElementById('planOut');
+  var planNote = document.getElementById('planNote');
+  var deptAdd = document.getElementById('deptAdd');
+
+  function addDept(name, users) {
+    if (deptRows.children.length >= 8) return;
+    var row = document.createElement('div');
+    row.className = 'dept-row';
+    var nameWrap = document.createElement('div');
+    var nameLabel = document.createElement('label');
+    nameLabel.className = 'field'; nameLabel.textContent = 'Department';
+    var nameInput = document.createElement('input');
+    nameInput.type = 'text'; nameInput.value = name; nameInput.className = 'dept-name';
+    nameInput.setAttribute('aria-label', 'Department name');
+    nameWrap.appendChild(nameLabel); nameWrap.appendChild(nameInput);
+    var userWrap = document.createElement('div');
+    var userLabel = document.createElement('label');
+    userLabel.className = 'field'; userLabel.textContent = 'Users';
+    var userInput = document.createElement('input');
+    userInput.type = 'number'; userInput.value = users; userInput.min = '1'; userInput.className = 'dept-users mono-input';
+    userInput.setAttribute('aria-label', 'Number of users');
+    userWrap.appendChild(userLabel); userWrap.appendChild(userInput);
+    var remove = document.createElement('button');
+    remove.type = 'button'; remove.className = 'secondary'; remove.textContent = '×';
+    remove.setAttribute('aria-label', 'Remove department');
+    remove.addEventListener('click', function () {
+      if (deptRows.children.length > 1) { deptRows.removeChild(row); calcPlan(); }
+    });
+    row.appendChild(nameWrap); row.appendChild(userWrap); row.appendChild(remove);
+    deptRows.appendChild(row);
+  }
+  addDept('Management', 20);
+  addDept('Sales', 45);
+  addDept('IT', 12);
+  addDept('Guests (Wi-Fi)', 60);
+  deptAdd.addEventListener('click', function () { addDept('New department', 10); calcPlan(); });
+
+  function calcPlan() {
+    deptAdd.disabled = deptRows.children.length >= 8;
+    var base = parseCidr(planBase.value);
+    var depts = [];
+    var err = '';
+    if (!base || base.cidr > 30) err = 'Base network needs a prefix of /30 or larger, for example 192.168.10.0/24.';
+    for (var i = 0; i < deptRows.children.length && !err; i++) {
+      var row = deptRows.children[i];
+      var name = row.querySelector('.dept-name').value.trim() || ('Department ' + (i + 1));
+      var users = parseInt(row.querySelector('.dept-users').value, 10);
+      if (!(users >= 1 && users <= 65534)) { err = '“' + name + '” needs a user count between 1 and 65,534.'; break; }
+      var block = 4;
+      while (block < users + 2) block *= 2;
+      depts.push({ name: name, users: users, block: block, order: i });
+    }
+    if (err) {
+      planError.textContent = err; planError.className = 'error show';
+      planOut.innerHTML = ''; planNote.textContent = ''; return;
+    }
+    var baseNet = (base.ip & maskOf(base.cidr)) >>> 0;
+    var baseSize = Math.pow(2, 32 - base.cidr);
+    depts.sort(function (a, b) { return b.block - a.block || a.order - b.order; });
+    var cursor = baseNet, total = 0;
+    depts.forEach(function (d, idx) {
+      d.network = cursor; d.prefix = 32 - Math.round(Math.log(d.block) / Math.LN2);
+      d.vlan = (idx + 1) * 10; cursor += d.block; total += d.block;
+    });
+    if (total > baseSize) {
+      var need = 1; while (need < total) need *= 2;
+      var suggest = 32 - Math.round(Math.log(need) / Math.LN2);
+      planError.textContent = 'These departments need ' + total.toLocaleString('en-US') +
+        ' addresses but ' + intToIp(baseNet) + '/' + base.cidr + ' only has ' + baseSize.toLocaleString('en-US') +
+        '. Try a /' + suggest + ' base network instead.';
+      planError.className = 'error show'; planOut.innerHTML = ''; planNote.textContent = ''; return;
+    }
+    planError.className = 'error';
+
+    var table = document.createElement('table');
+    table.className = 'plan';
+    var thead = document.createElement('thead');
+    var hr = document.createElement('tr');
+    ['Department', 'Network', 'Gateway', 'Usable range', 'VLAN'].forEach(function (h) {
+      var th = document.createElement('th'); th.textContent = h; hr.appendChild(th);
+    });
+    thead.appendChild(hr); table.appendChild(thead);
+    var tbody = document.createElement('tbody');
+    depts.forEach(function (d) {
+      var tr = document.createElement('tr');
+      var cells = [
+        [d.name + ' (' + d.users + ' users)', 'Department', false],
+        [intToIp(d.network) + '/' + d.prefix, 'Network', true],
+        [intToIp(d.network + 1), 'Gateway', true],
+        [intToIp(d.network + 1) + ' – ' + intToIp(d.network + d.block - 2), 'Usable range', true],
+        [String(d.vlan), 'VLAN', false]
+      ];
+      cells.forEach(function (c, ci) {
+        var td = document.createElement('td');
+        td.setAttribute('data-label', c[1]);
+        if (ci === 4) {
+          var chip = document.createElement('span');
+          chip.className = 'vlan-chip'; chip.textContent = c[0]; td.appendChild(chip);
+        } else if (c[2]) {
+          var sp = document.createElement('span');
+          sp.className = 'mono'; sp.textContent = c[0]; td.appendChild(sp);
+        } else td.textContent = c[0];
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    table.appendChild(tbody);
+    planOut.innerHTML = ''; planOut.appendChild(table);
+    var adjusted = baseNet !== base.ip ? ' Base adjusted to the network address ' + intToIp(baseNet) + '/' + base.cidr + '.' : '';
+    planNote.textContent = 'Allocated largest-first (VLSM) so blocks never overlap: ' +
+      total.toLocaleString('en-US') + ' of ' + baseSize.toLocaleString('en-US') + ' addresses used, ' +
+      (baseSize - total).toLocaleString('en-US') + ' left for growth.' + adjusted +
+      ' Gateway is the first usable address in each subnet.';
+  }
+  deptRows.addEventListener('input', calcPlan);
+  planBase.addEventListener('input', calcPlan);
+  calcPlan();
+
+  /* ================= 3. troubleshooting assistant ================= */
+  /* Each step: [OSI tag, check title, what to look for, likely fix] */
+  var FLOWS = [
+    { id: 'no-internet', label: 'No internet at all', steps: [
+      ['Scope first', 'Is it one person or everyone?', 'Ask a colleague nearby, or check a second device on the same network. This one answer halves the search.', 'Everyone down points to the switch, router or ISP. One person down points to their device, cable or port — keep going below.'],
+      ['Layer 1 · Physical', 'Check the link', 'Cable clicked in at both ends and a link light on the PC/switch port? On Wi-Fi, are you actually connected to the office SSID?', 'Reseat or swap the cable, try a known-good wall port, and reconnect to the correct Wi-Fi network.'],
+      ['Layer 3 · Network', 'Check the IP address', 'Run ipconfig (Windows) and look at the IPv4 address and default gateway.', 'An address starting 169.254 means DHCP failed — renew with ipconfig /release then /renew, and check the DHCP scope has free addresses.'],
+      ['Layer 3 · Network', 'Ping the gateway, then the internet', 'ping your default gateway first, then ping 8.8.8.8.', 'Gateway replies but 8.8.8.8 does not: the problem is upstream — router, firewall or ISP. Neither replies: local link, VLAN or switch port.'],
+      ['Layer 7 · Application', 'Test DNS', 'If 8.8.8.8 replies, ping a name like bbc.com or run nslookup bbc.com.', 'IP works but names fail = DNS. Flush the cache (ipconfig /flushdns) and confirm the DNS server in ipconfig /all is the correct one.'],
+      ['Layer 7 · Application', 'Check the browser and sign-in pages', 'Try a second browser and a plain http site; watch for a captive-portal or proxy sign-in page. Check the device clock too.', 'Complete the portal sign-in, remove a stale proxy setting, or correct the time — wrong clocks break HTTPS certificates.']
+    ]},
+    { id: 'slow', label: 'Network is very slow', steps: [
+      ['Scope first', 'Slow for whom, and since when?', 'One user, one department, or everyone? Did it start at a specific time — start of day, after lunch, during backups?', 'A pattern in time or place usually names the cause: backups, updates, or one saturated link.'],
+      ['Layer 1 · Physical', 'Wired or Wi-Fi, and at what speed?', 'On Wi-Fi check signal strength and whether you are on 2.4 GHz far from the access point. Wired: check the negotiated link speed in adapter settings.', '100 Mbps instead of 1 Gbps often means a damaged cable pair — swap the cable. Move closer to the AP or onto 5 GHz.'],
+      ['Layer 2 · Data link', 'Compare wired vs Wi-Fi', 'Run the speed test above on Wi-Fi, then again plugged into a cable.', 'Fast wired + slow Wi-Fi = wireless problem (interference, channel, AP load). Slow on both = shared link or upstream.'],
+      ['Layer 3 · Network', 'Ping the gateway continuously', 'ping -t your default gateway for a minute and watch latency and loss.', 'Steady low replies with occasional spikes suggest congestion or interference; constant loss suggests a faulty cable, port or duplex mismatch.'],
+      ['Layer 4–7 · Transport/App', 'Everything slow, or one application?', 'Test a few different sites and a file copy from a local server.', 'One slow app points at that server/service. Slow first load then fine points at DNS. Everything slow points back to the link.'],
+      ['Layer 7 · Application', 'Check what the PC itself is doing', 'Open Task Manager: Windows updates, cloud sync, antivirus scans and video calls all compete for the same link.', 'Pause the sync/update or schedule it out of hours, then re-test before escalating.']
+    ]},
+    { id: 'printer', label: 'Printer unreachable', steps: [
+      ['Layer 1 · Physical', 'Is the printer awake and online?', 'Power, paper, toner, error lights, and its cable or Wi-Fi connection. Print its network status page from the panel if it has one.', 'Clear jams/errors, wake it from sleep, and note the IP address shown on the status page.'],
+      ['Layer 3 · Network', 'Ping the printer', 'ping the printer IP from the user\u2019s PC.', 'No reply: the printer may have taken a new DHCP address. Give printers a static IP or a DHCP reservation so the address never moves.'],
+      ['Layer 2–3 · Link/Network', 'Same network as the user?', 'Check whether the user is on guest Wi-Fi or a different VLAN from the printer.', 'Guest networks usually block local devices by design — move the user to the staff network, or allow the printer VLAN through the firewall.'],
+      ['Layer 4 · Transport', 'Check the print spooler and port', 'On Windows, restart the Print Spooler service and confirm the printer port points at the right IP (usually TCP 9100).', 'A stuck spooler or an old IP in the port settings is the classic “printer offline” cause.'],
+      ['Layer 7 · Application', 'Clear the queue and check the driver', 'Cancel stuck jobs, set the correct default printer, and print a Windows test page.', 'Remove and re-add the printer with the current driver if jobs still fail.'],
+      ['Layer 7 · Application', 'Print from the printer itself', 'Print a configuration/test page from the printer panel.', 'If the printer cannot print its own page, it is hardware — log it with the vendor. If it can, the fault is on the network/PC side.']
+    ]},
+    { id: 'wifi-drops', label: 'Wi-Fi keeps dropping', steps: [
+      ['Layer 1 · Physical', 'How strong is the signal where they sit?', 'Check signal bars / RSSI at the desk, and the distance and walls between the user and the access point.', 'Weak signal at the edge of coverage drops first. Move the user, the AP, or add an AP — 5 GHz is faster but reaches less far than 2.4 GHz.'],
+      ['Layer 1–2 · Physical/Link', 'Look for interference and crowded channels', 'Neighbouring networks on the same channel, plus microwaves and Bluetooth, all fight for 2.4 GHz.', 'Put APs on channels 1, 6 or 11 (2.4 GHz), prefer 5 GHz, and lower AP transmit power so clients roam properly.'],
+      ['Layer 2 · Data link', 'Is the client clinging to a far AP?', 'Walking between floors, laptops often stay attached to the first AP they joined, however weak it gets.', 'Forget and rejoin the network as a test; longer term, tune roaming (802.11k/v/r) and AP placement.'],
+      ['Layer 2 · Data link', 'Forget and reconnect cleanly', 'Remove the saved network and join again, entering the password fresh.', 'Fixes stale credentials and old security settings after a password or WPA change.'],
+      ['Layer 3 · Network', 'Does it drop when the lease renews?', 'Check ipconfig for the lease times and whether the address changes at each drop.', 'A tiny DHCP scope or very short leases can kick users off — enlarge the scope and lengthen leases.'],
+      ['Layer 7 · Application', 'Driver and power saving', 'Update the Wi-Fi driver and turn off “allow the computer to turn off this device to save power” for the adapter.', 'Aggressive power saving is a frequent cause of drops on laptops that are otherwise fine.']
+    ]},
+    { id: 'one-pc', label: 'One PC offline, others fine', steps: [
+      ['Layer 1 · Physical', 'Swap the cable and the port', 'Link light on the PC? Try a known-good cable, then a wall port that works for someone else.', 'If the fault follows the cable/port, replace it. If it follows the PC, keep going.'],
+      ['Layer 2 · Data link', 'Check the switch port', 'Is the port enabled, in the right VLAN, and not error-disabled after a loop or port-security violation?', 'Re-enable or move the PC to a correctly configured access port — the generator above shows the commands.'],
+      ['Layer 3 · Network', 'Read ipconfig carefully', 'Address, mask, gateway and DNS — compare with a working PC beside it.', '169.254 = no DHCP. A wrong static gateway/DNS is common after someone “fixed” settings by hand; return it to automatic.'],
+      ['Layer 3 · Network', 'Ping gateway and a neighbour', 'ping the default gateway, then ping the PC next to it.', 'Neighbour replies but gateway does not suggests VLAN/gateway config; neither replies suggests the local link or adapter.'],
+      ['Layer 4–7 · Transport/App', 'Firewall profile and adapter state', 'Is the network profile Public instead of Domain/Private? Disable and re-enable the adapter, and update its driver.', 'A Public profile blocks file/print sharing and discovery even when the internet works.'],
+      ['Layer 7 · Application', 'Domain trust, if only work resources fail', 'Internet fine but shared drives/AD logon failing can mean the computer account trust is broken.', 'Try gpupdate /force and a restart; if trust errors persist, escalate to rejoin the PC to the domain — note the exact error in the ticket.']
+    ]}
+  ];
+
+  var symptomsEl = document.getElementById('symptoms');
+  var tsBody = document.getElementById('tsBody');
+  var tsFlow = null, tsStep = 0;
+
+  FLOWS.forEach(function (flow) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.textContent = flow.label; b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () { startFlow(flow, b); });
+    symptomsEl.appendChild(b);
+  });
+
+  function markSymptoms(activeBtn) {
+    Array.prototype.forEach.call(symptomsEl.children, function (b) {
+      b.setAttribute('aria-pressed', String(b === activeBtn));
+    });
+  }
+  function startFlow(flow, btn) {
+    tsFlow = flow; tsStep = 0; markSymptoms(btn); renderStep();
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text) n.textContent = text;
+    return n;
+  }
+  function renderStep() {
+    tsBody.innerHTML = '';
+    if (!tsFlow) {
+      tsBody.appendChild(el('p', 'demo-note', 'Choose the closest symptom above and I\u2019ll walk you through the checks in order, layer by layer.'));
+      return;
+    }
+    var step = tsFlow.steps[tsStep];
+    var card = el('div', 'step-card');
+    var meta = el('div', 'step-meta');
+    meta.appendChild(el('span', 'osi-tag', step[0]));
+    meta.appendChild(el('span', 'step-count', 'Step ' + (tsStep + 1) + ' of ' + tsFlow.steps.length));
+    card.appendChild(meta);
+    card.appendChild(el('h4', '', step[1]));
+    card.appendChild(el('p', '', step[2]));
+    var fix = el('p', 'fix');
+    var fb = el('b', '', 'Likely fix: ');
+    fix.appendChild(fb); fix.appendChild(document.createTextNode(step[3]));
+    card.appendChild(fix);
+    var bar = el('div', 'progress');
+    var fill = document.createElement('i');
+    fill.style.width = Math.round(((tsStep + 1) / tsFlow.steps.length) * 100) + '%';
+    bar.appendChild(fill); card.appendChild(bar);
+    tsBody.appendChild(card);
+
+    var actions = el('div', 'demo-actions');
+    var fixedBtn = el('button', '', 'That fixed it');
+    fixedBtn.type = 'button';
+    fixedBtn.addEventListener('click', renderFixed);
+    var nextBtn = el('button', 'secondary', tsStep === tsFlow.steps.length - 1 ? 'Still broken — finish' : 'Still not working → next check');
+    nextBtn.type = 'button';
+    nextBtn.addEventListener('click', function () {
+      if (tsStep < tsFlow.steps.length - 1) { tsStep++; renderStep(); }
+      else renderEscalate();
+    });
+    actions.appendChild(fixedBtn); actions.appendChild(nextBtn);
+    if (tsStep > 0) {
+      var backBtn = el('button', 'secondary', '← Back');
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', function () { tsStep--; renderStep(); });
+      actions.appendChild(backBtn);
+    }
+    tsBody.appendChild(actions);
+  }
+  function renderEnd(title, body) {
+    tsBody.innerHTML = '';
+    var card = el('div', 'step-card');
+    card.appendChild(el('h4', '', title));
+    card.appendChild(el('p', '', body));
+    tsBody.appendChild(card);
+    var actions = el('div', 'demo-actions');
+    var again = el('button', 'secondary', 'Start again');
+    again.type = 'button';
+    again.addEventListener('click', function () { tsFlow = null; markSymptoms(null); renderStep(); });
+    actions.appendChild(again);
+    tsBody.appendChild(actions);
+  }
+  function renderFixed() {
+    renderEnd('Fixed — nice work.',
+      'Before closing the ticket, write down the symptom (“' + tsFlow.label + '”), which check found it (step ' +
+      (tsStep + 1) + ': ' + tsFlow.steps[tsStep][1] + '), and what you changed. That note is what turns one fix into a faster fix next time.');
+  }
+  function renderEscalate() {
+    renderEnd('Time to escalate — with evidence.',
+      'You have worked through every layer for “' + tsFlow.label + '”. Log the ticket with: who is affected and since when, ' +
+      'the ipconfig output, ping results to the gateway and beyond, and each check you already tried. ' +
+      'That evidence lets the next engineer start where you stopped instead of repeating your work.');
+  }
+  renderStep();
+</script>
+</body>
+</html>
